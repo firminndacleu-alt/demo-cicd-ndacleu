@@ -16,3 +16,7 @@ Log `setup-java` :
 ```
 
 - Écart : j'avais prévu 5 à 10 min, le run a pris 31 s. J'ai surestimé le téléchargement des dépendances et le démarrage de la machine, vu que mon PC est plutôt lent et que j'ai quelques soucis de réseau.
+
+### Étape 7 : `maven.compiler.release` à 25
+
+- Prédiction (14:20) : les deux branches, `build (21)` et `build (25)`, compileront encore.
