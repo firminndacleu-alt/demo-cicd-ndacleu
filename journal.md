@@ -41,3 +41,8 @@ Warning: No files were found with the provided path: dossier-inexistant/demo-cic
 ### Étape 7 : seuil JaCoCo à 80 % sur `Version`
 
 - Prédiction (17/12, 13:58) : le build passe, juste au-dessus de 80 %, car `parse` et `compareTo` sont testées. Méthode qu'aucun test n'appelle : `nextPatch`.
+- Écart : pari perdu, 0,75 au lieu de 0,80. `nextPatch` était bien oubliée, mais le refus des négatifs, la fin de `compareTo` et le refus des lettres dans `parse` n'étaient pas testés non plus, et ensemble ils pèsent plus que prévu.
+
+```text
+[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.75, but expected minimum is 0.80
+```
