@@ -35,3 +35,9 @@ Log `setup-java` :
 ```text
 Warning: No files were found with the provided path: dossier-inexistant/demo-cicd-*.jar. No artifacts will be uploaded.
 ```
+
+## TP 08
+
+### Étape 7 : seuil JaCoCo à 80 % sur `Version`
+
+- Prédiction (17/12, 13:58) : le build passe, juste au-dessus de 80 %, car `parse` et `compareTo` sont testées. Méthode qu'aucun test n'appelle : `nextPatch`.
