@@ -46,3 +46,13 @@ Warning: No files were found with the provided path: dossier-inexistant/demo-cic
 ```text
 [WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.75, but expected minimum is 0.80
 ```
+
+### Étape 12 : défaut attrapé par SpotBugs
+
+- Diagnostic : SpotBugs reproche au code de comparer deux textes avec `==`, qui vérifie si c'est le même objet en mémoire et pas le même mot ; donc même si `HEALTH` vaut « down », la comparaison donnera faux et l'appli se dira en bonne santé alors qu'elle est en panne.
+
+```text
+[ERROR] Low: Comparison of String objects using == or != in org.sebsy.cicd.App.health(HttpExchange) [org.sebsy.cicd.App] At App.java:[line 38] ES_COMPARING_STRINGS_WITH_EQ
+```
+
+Run rouge : https://github.com/firminndacleu-alt/demo-cicd-ndacleu/actions/runs/50063658477
