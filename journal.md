@@ -35,3 +35,24 @@ Log `setup-java` :
 ```text
 Warning: No files were found with the provided path: dossier-inexistant/demo-cicd-*.jar. No artifacts will be uploaded.
 ```
+
+## TP 08
+
+### Étape 7 : seuil JaCoCo à 80 % sur `Version`
+
+- Prédiction (17/12, 13:58) : le build passe, juste au-dessus de 80 %, car `parse` et `compareTo` sont testées. Méthode qu'aucun test n'appelle : `nextPatch`.
+- Écart : pari perdu, 0,75 au lieu de 0,80. `nextPatch` était bien oubliée, mais le refus des négatifs, la fin de `compareTo` et le refus des lettres dans `parse` n'étaient pas testés non plus, et ensemble ils pèsent plus que prévu.
+
+```text
+[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.75, but expected minimum is 0.80
+```
+
+### Étape 12 : défaut attrapé par SpotBugs
+
+- Diagnostic : SpotBugs reproche au code de comparer deux textes avec `==`, qui vérifie si c'est le même objet en mémoire et pas le même mot ; donc même si `HEALTH` vaut « down », la comparaison donnera faux et l'appli se dira en bonne santé alors qu'elle est en panne.
+
+```text
+[ERROR] Low: Comparison of String objects using == or != in org.sebsy.cicd.App.health(HttpExchange) [org.sebsy.cicd.App] At App.java:[line 38] ES_COMPARING_STRINGS_WITH_EQ
+```
+
+Run rouge : https://github.com/firminndacleu-alt/demo-cicd-ndacleu/actions/runs/50063658477
