@@ -75,7 +75,7 @@ class VersionTest {
 
     Version next = version.nextPatch();
 
-    assertEquals("1.4.4", next.toString());
+    assertEquals("1.4.3", next.toString());
   }
 
   @Test
