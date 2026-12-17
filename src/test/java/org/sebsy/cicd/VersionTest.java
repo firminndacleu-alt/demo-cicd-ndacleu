@@ -29,6 +29,16 @@ class VersionTest {
   }
 
   @Test
+  @DisplayName("a breaking change resets the minor and the patch")
+  void next_major_resets_the_minor_and_the_patch() {
+    Version version = Version.parse("1.4.2");
+
+    Version next = version.nextMajor();
+
+    assertEquals("2.0.0", next.toString());
+  }
+
+  @Test
   @DisplayName("versions compare number by number, not as text")
   void compare_is_numeric() {
     assertTrue(Version.parse("1.10.0").compareTo(Version.parse("1.9.0")) > 0);
