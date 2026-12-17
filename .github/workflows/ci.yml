@@ -40,6 +40,7 @@ jobs:
           name: Tests (JDK ${{ matrix.java }})
           path: target/surefire-reports/*.xml
           reporter: java-junit
+          use-actions-summary: 'false' # sinon le rapport va dans le résumé du run, pas dans un check
       - name: Ouvrir une Issue si main casse
         if: failure() && github.ref == 'refs/heads/main' && matrix.java == '25'
         env:
