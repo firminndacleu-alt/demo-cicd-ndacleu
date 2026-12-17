@@ -26,3 +26,7 @@ Log `setup-java` :
 ```text
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]
 ```
+
+### Étape 10 : chemin d'artifact inexistant, sans `if-no-files-found: error`
+
+- Prédiction (17/12, 13:33) : job vert, car sans cette ligne l'action affiche un simple avertissement (`warn`). Rien dans les artifacts, même pas un vide.
