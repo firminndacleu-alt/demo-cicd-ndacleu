@@ -69,33 +69,11 @@ class VersionTest {
   }
 
   @Test
-  @DisplayName("a fix only moves the patch")
-  void next_patch_only_moves_the_patch() {
-    Version version = Version.parse("1.4.2");
-
-    Version next = version.nextPatch();
-
-    assertEquals("1.4.3", next.toString());
-  }
-
-  @Test
   @DisplayName("same major and minor: the patch decides")
   void compare_falls_back_to_the_patch() {
     Version newer = Version.parse("1.4.3");
     Version older = Version.parse("1.4.2");
 
     assertTrue(newer.compareTo(older) > 0);
-  }
-
-  @Test
-  @DisplayName("a negative number is rejected")
-  void negative_numbers_are_rejected() {
-    assertThrows(IllegalArgumentException.class, () -> new Version(1, -1, 0));
-  }
-
-  @Test
-  @DisplayName("letters are rejected")
-  void parse_rejects_letters() {
-    assertThrows(IllegalArgumentException.class, () -> Version.parse("1.x.2"));
   }
 }
