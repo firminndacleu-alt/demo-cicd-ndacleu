@@ -56,3 +56,19 @@ Warning: No files were found with the provided path: dossier-inexistant/demo-cic
 ```
 
 Run rouge : https://github.com/firminndacleu-alt/demo-cicd-ndacleu/actions/runs/50063658477
+
+### Étape 18 : PR sous le seuil, fusion bloquée
+
+```text
+[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.79, but expected minimum is 0.80
+```
+
+Zone de fusion de la PR https://github.com/firminndacleu-alt/demo-cicd-ndacleu/pull/5 :
+
+```text
+Some checks were not successful
+2 failing, 2 successful checks
+CI / build (21) (pull_request)  Failing after 16s  Required
+CI / build (25) (pull_request)  Failing after 17s  Required
+Merging is blocked due to failing merge requirements
+```
