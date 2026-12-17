@@ -49,4 +49,22 @@ class VersionTest {
   void parse_rejects_garbage() {
     assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));
   }
+
+  @Test
+  @DisplayName("0.0.0 is the smallest valid version")
+  void parse_accepts_all_zeros() {
+    Version version = Version.parse("0.0.0");
+
+    assertEquals(new Version(0, 0, 0), version);
+  }
+
+  @Test
+  @DisplayName("the major wins over any minor and patch")
+  void compare_major_first() {
+    Version newer = Version.parse("2.0.0");
+    Version older = Version.parse("1.99.99");
+
+    assertTrue(newer.compareTo(older) > 0);
+    assertTrue(older.compareTo(newer) < 0);
+  }
 }
