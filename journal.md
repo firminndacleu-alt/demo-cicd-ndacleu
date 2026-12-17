@@ -30,3 +30,8 @@ Log `setup-java` :
 ### Étape 10 : chemin d'artifact inexistant, sans `if-no-files-found: error`
 
 - Prédiction (17/12, 13:33) : job vert, car sans cette ligne l'action affiche un simple avertissement (`warn`). Rien dans les artifacts, même pas un vide.
+- Écart : aucun, `build (25)` est vert et le run n'a pas d'artifact.
+
+```text
+Warning: No files were found with the provided path: dossier-inexistant/demo-cicd-*.jar. No artifacts will be uploaded.
+```
